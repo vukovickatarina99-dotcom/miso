@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Za tebe ❤️</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff7eb3, #ffd1dc);
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.92);
+      padding: 30px;
+      border-radius: 22px;
+      text-align:center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    img{
+      width: 230px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    h1{
+      margin: 10px 0 8px;
+      font-size: 26px;
+      color: #ff0033;
+      font-weight: 800;
+    }
+
+    p{
+      font-size: 18px;
+      color: #ff0033;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .btns{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor:pointer;
+      transition: 0.2s;
+    }
+
+    button:hover{
+      transform: scale(1.07);
+    }
+
+    #yes{
+      background: #22c55e;
+      color:white;
+      font-weight: 900;
+    }
+
+    #no{
+      background: white;
+      color: #ff0033;
+      font-weight: 900;
+      border: 2px solid #ff0033;
+    }
+
+    .love{
+      display:none;
+      margin-top: 18px;
+      font-size: 22px;
+      font-weight: 900;
+      color:#ff0033;
+    }
+
+    .hearts{
+      position: absolute;
+      inset: 0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    .heart{
+      position:absolute;
+      font-size: 18px;
+      animation: floatUp 4s linear infinite;
+      opacity:0.85;
+    }
+
+    @keyframes floatUp{
+      0%{ transform: translateY(0); opacity:0; }
+      20%{ opacity:1; }
+      100%{ transform: translateY(-650px); opacity:0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="hearts" id="hearts"></div>
+
+    <!-- OVDJE STAVI VASU SLIKU -->
+    <!-- Ako je slika u istom folderu, samo napiši ime npr: nasa_slika.jpg -->
+    <img src="https://i.imgur.com/VOWU8TW.jpeg" alt="mi"/>
+
+    <h1>Hej ljubavi ❤️</h1>
+    <p>Da li me volis 💘</p>
+	
+
+    <div class="btns">
+      <button id="yes">DA 💚</button>
+      <button id="no">NE 😭</button>
+    </div>
+
+    <div class="love" id="loveText">VOLIM TE NAJVIŠE ❤️❤️❤️</div>
+  </div>
+
+  <script>
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+    const loveText = document.getElementById("loveText");
+    const hearts = document.getElementById("hearts");
+
+    yes.addEventListener("click", () => {
+      loveText.style.display = "block";
+      no.style.display = "none";
+      yes.textContent = "DA (JEDINA OPCIJA 😌)";
+      spawnHearts();
+    });
+
+    // Dugme NE bježi po ekranu 😈
+    no.addEventListener("mouseover", () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 180 - 90;
+      no.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function spawnHearts(){
+      setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "%";
+        h.style.bottom = "-20px";
+        h.style.fontSize = (14 + Math.random()*22) + "px";
+        h.style.animationDuration = (2.5 + Math.random()*2) + "s";
+        hearts.appendChild(h);
+
+        setTimeout(() => h.remove(), 5000);
+      }, 200);
+    }
+  </script>
+
+</body>
+</html>
